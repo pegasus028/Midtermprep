@@ -27,3 +27,11 @@ A fourth set, `mod` in `data.js`: 17 items / 20 points on Unit 5 modals
 (obligation, prohibition, advice, past forms, speculation and deduction):
 10 multiple choice, 1 choose-two, 5 rewrites, 1 three-sentence task.
 Keys spread A-D (3/2/3/2) with per-item `salt`.
+## Conditionals Workout (added 18 Dec 2026)
+
+A further set, `con`, in its own file `data-cond.js` (loaded after `data.js`):
+18 situation-based items on the Unit 6 grammar (zero to third conditionals;
+unless / provided that / as long as / in case; wish / if only): 10 multiple
+choice, 1 choose-two, 6 rewrites, 1 three-sentence task; 21 points. Its options
+are already in their final order (keys A2 B2 C3 D3; the shuffle in `data.js`
+does not run on this file) and the longest option is the key in 1 of 10 items.
