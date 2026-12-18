@@ -45,7 +45,7 @@
       });
     });
   }
-  var CONTEXT = 'MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher\u2019s note. ';
+  var CONTEXT = 'MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary and idioms (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point or idiom named in the teacher\u2019s note. ';
   function markFix(item, answer) {
     return askAI({ kind: 'correct the error', id: item.id,
       instructions: CONTEXT + item.q + ' The student must fix the error and write the complete sentence; only the error should change.',
@@ -64,10 +64,11 @@
     }).then(function (r) {
       if (r) return { ok: r.correct, by: 'ai', feedback: r.feedback, corrected: r.corrected, polish: r.polish };
       var a = norm(answer), ok;
-      if (/shouldn'?t have/.test(part.label)) ok = /should ?n[o']?t have \w+(ed|t|n|e)\b/.test(a);
+      if (part.ok) ok = part.ok.every(function (re) { return re.test(a); });
+      else if (/shouldn'?t have/.test(part.label)) ok = /should ?n[o']?t have \w+(ed|t|n|e)\b/.test(a);
       else if (/third/.test(part.label)) ok = /if .*had \w+.*(would|might|could)( not)? have \w+/.test(a);
       else ok = /if .*(will|can|'ll) \w+/.test(a) && !/if [^,]* will/.test(a.split(',')[0] || '');
-      return { ok: ok, by: 'rules', feedback: ok ? 'The grammar pattern looks right. Check your vocabulary item too.' : 'Check the pattern: ' + part.label.replace(/^\d\.\s*/, ''), corrected: '', polish: '' };
+      return { ok: ok, by: 'rules', feedback: ok ? 'The grammar pattern looks right. Check your vocabulary item or idiom too.' : 'Check the pattern: ' + part.label.replace(/^\d\.\s*/, ''), corrected: '', polish: '' };
     });
   }
 
@@ -75,7 +76,7 @@
   function home() {
     V.mock = null;
     var h = '<header class="top"><div class="brand">Midterm Prep</div><div class="sub">Gateway B2 \u00b7 Units 5 &amp; 6 \u00b7 for Mikii</div></header>';
-    h += '<section class="hero"><h1>Get ready for the midterm</h1><p>Two practice tests built like your teacher\u2019s mock test: four sections, the same five question types. ' +
+    h += '<section class="hero"><h1>Get ready for the midterm</h1><p>Two practice tests built like your teacher\u2019s mock test (four sections, the same five question types), plus an Idioms Workout on the money and health idioms of both units. ' +
       'Written answers are checked live by AI, with feedback after every answer.</p></section>';
     h += '<div class="cards">';
     MOCKS.forEach(function (m, i) {
@@ -88,7 +89,10 @@
     });
     h += '<div class="card guide"><div class="num">?</div><div class="cbody"><h3>Strategy guide</h3><p>A decision tree for each of the five question types. Read it before you start.</p>' +
       '<div class="acts"><button class="btn primary" id="guide">Open the guide</button></div></div></div></div>';
+    h += '<div class="cards"><div class="card guide"><div class="num">\u2605</div><div class="cbody"><h3>Idiom bank</h3><p>All 19 money and health idioms from Units 5 and 6: meaning, an example and the small word to watch. Read it before the Idioms Workout.</p>' +
+      '<div class="acts"><button class="btn primary" id="bank">Open the idiom bank</button></div></div></div></div>';
     app.innerHTML = h;
+    document.getElementById('bank').onclick = bank;
     app.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { open(b.dataset.open); }; });
     app.querySelectorAll('[data-reset]').forEach(function (b) { b.onclick = function () { store[b.dataset.reset] = {}; save(); home(); }; });
     document.getElementById('guide').onclick = guide;
@@ -104,6 +108,21 @@
     Object.keys(TYPES).forEach(function (k) { h += '<div class="panel"><h3>' + esc(TYPES[k].name) + '</h3>' + treeHtml(TYPES[k]) + '</div>'; });
     app.innerHTML = h;
     document.getElementById('back').onclick = home;
+    scrollTo(0, 0);
+  }
+
+  function bank() {
+    var h = '<header class="top"><button class="btn ghost" id="back">\u2190 Home</button><div class="brand">Idiom bank</div></header>';
+    h += '<section class="hero small"><h1>Units 5 &amp; 6 idioms</h1><p>Healthy is UP, ill is DOWN: back on your feet, up and about, on top of the world \u2194 come down with, under the weather. Learn each idiom as one fixed block, small words included.</p></section>';
+    (window.MP_IDIOMS || []).forEach(function (g) {
+      h += '<div class="panel"><h3>' + esc(g.name) + '</h3><ol class="tree">' + g.rows.map(function (r) {
+        return '<li><b>' + esc(r[0]) + ' <span style="font-weight:600">= ' + esc(r[1]) + '</span></b><span>\u201c' + esc(r[2]) + '\u201d<br><i>Watch:</i> ' + esc(r[3]) + '</span></li>';
+      }).join('') + '</ol></div>';
+    });
+    h += '<div class="acts center"><button class="btn primary" id="goidi">Start the Idioms Workout</button></div>';
+    app.innerHTML = h;
+    document.getElementById('back').onclick = home;
+    document.getElementById('goidi').onclick = function () { open('idi'); };
     scrollTo(0, 0);
   }
 
@@ -268,6 +287,6 @@
     scrollTo(0, 0);
   }
 
-  window.MP = { home: home, open: open, guide: guide };
+  window.MP = { home: home, open: open, guide: guide, bank: bank };
   home();
 })();

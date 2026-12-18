@@ -12,3 +12,11 @@ with a decision tree for each type.
 - Written answers are marked by AI through the Fine Tuning Apps Script backend
   (action `aiMark`, key held server-side). If it can't answer, a rule checker
   marks the answer and the badge says so.
+
+## Idioms Workout (added 18 Dec 2026)
+
+A third set, `idi` in `data.js`: 21 situation-based items on the Unit 5 money
+idioms and Unit 6 health idioms (15 multiple choice, 1 choose-two, 4 rewrites,
+1 three-sentence task; 25 points), plus an Idiom bank page (`MP_IDIOMS`).
+Keys are spread A-D with a per-item `salt` (4/3/4/4) and the longest option is
+the key in 4 of 15 items.
