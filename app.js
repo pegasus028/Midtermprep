@@ -171,7 +171,7 @@
       var c = app.querySelector('input:checked'); if (!c) return show('fb', 'Choose an answer first.', 'warn');
       var i = +c.value; markOpts(it, [i]);
       var ok = i === it.answer;
-      show('fb', (ok ? '<b>\u2714 Correct.</b> ' + esc(it.why) : '<b>\u2718 Not this one.</b> ' + esc(it.wrong[i] || '') + '<br><b>The answer:</b> ' + esc(it.options[it.answer]) + '. ' + esc(it.why)), ok ? 'good' : 'bad');
+      show('fb', (ok ? '<b>\u2714 Correct.</b> ' + esc(it.why) : '<b>\u2718 Not this one.</b> ' + esc(it.wrong[i] || '') + '<br><b>The answer:</b> ' + esc(it.options[it.answer]).replace(/[.]$/, '') + '. ' + esc(it.why)), ok ? 'good' : 'bad');
       record(it, ok ? it.pts : 0, { pick: [i] }); lock();
     } else if (it.kind === 'multi') {
       var cs = [].map.call(app.querySelectorAll('input:checked'), function (e) { return +e.value; });
