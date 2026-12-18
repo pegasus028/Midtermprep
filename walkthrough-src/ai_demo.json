@@ -1,0 +1,64 @@
+[
+ {
+  "name": "fix1",
+  "payload": {
+   "kind": "correct the error",
+   "id": "m1c2",
+   "instructions": "MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher’s note. The coach is describing a different result for a finished past event. Identify the error and rewrite the complete sentence. The student must fix the error and write the complete sentence; only the error should change.",
+   "sentence": "If the players had warmed up properly, fewer of them would get injured.",
+   "evidence": "Several players hurt their ankles in yesterday’s match because they did not warm up. The coach says:",
+   "model": "If the players had warmed up properly, fewer of them would have got injured.",
+   "notes": "Unit 6 third conditional (unreal past): If + had + V3, would/might/could + have + V3. Accept \"would have been injured\", \"would have got / gotten injured\", might/could have.",
+   "student": "If the players had warmed up properly, fewer of them would have get injured."
+  }
+ },
+ {
+  "name": "fix2",
+  "payload": {
+   "kind": "correct the error",
+   "id": "m1c2",
+   "instructions": "MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher’s note. The coach is describing a different result for a finished past event. Identify the error and rewrite the complete sentence. The student must fix the error and write the complete sentence; only the error should change.",
+   "sentence": "If the players had warmed up properly, fewer of them would get injured.",
+   "evidence": "Several players hurt their ankles in yesterday’s match because they did not warm up. The coach says:",
+   "model": "If the players had warmed up properly, fewer of them would have got injured.",
+   "notes": "Unit 6 third conditional (unreal past): If + had + V3, would/might/could + have + V3. Accept \"would have been injured\", \"would have got / gotten injured\", might/could have.",
+   "student": "If the players had warmed up properly, fewer of them would have got injured."
+  }
+ },
+ {
+  "name": "w1",
+  "payload": {
+   "kind": "write one sentence",
+   "id": "m1d4",
+   "instructions": "MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher’s note. 1. Use shouldn’t have and an appropriate Unit 5 money expression to criticise one of the class’s past decisions. One sentence only. It must use the facts in the situation.",
+   "evidence": "Mai’s class held a charity bake sale for the children’s ward of a local hospital. Unfortunately, they spent most of their money on expensive decorations, and they forgot to tell the other classes the date, so very few people came.\n\nThe class is now planning another bake sale next term.",
+   "model": "They shouldn’t have splashed out on expensive decorations.",
+   "notes": "Needs shouldn’t have + V3 and a Unit 5 money expression used correctly (splash out on, waste money on, spend a fortune on, blow the budget on, throw money down the drain). The criticism must match the story.",
+   "student": "They shouldn't have splashed out on expensive decorations."
+  }
+ },
+ {
+  "name": "w2",
+  "payload": {
+   "kind": "write one sentence",
+   "id": "m1d4",
+   "instructions": "MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher’s note. 2. Use a third conditional to explain how better advertising might have changed the number of buyers. One sentence only. It must use the facts in the situation.",
+   "evidence": "Mai’s class held a charity bake sale for the children’s ward of a local hospital. Unfortunately, they spent most of their money on expensive decorations, and they forgot to tell the other classes the date, so very few people came.\n\nThe class is now planning another bake sale next term.",
+   "model": "If they had told the other classes about the date, many more people would have come.",
+   "notes": "Needs If + had + V3, would/might/could + have + V3, about telling other classes / advertising and the number of people.",
+   "student": "If they told the other classes earlier, more people would come."
+  }
+ },
+ {
+  "name": "w3",
+  "payload": {
+   "kind": "write one sentence",
+   "id": "m1d4",
+   "instructions": "MIDTERM PREP (Gateway to the World B2, Units 5 AND 6). This item may test modals (Unit 5), conditionals / wish / unless / in case (Unit 6), money vocabulary (Unit 5) or health vocabulary and idioms (Unit 6). Mark the grammar point named in the teacher’s note. 3. Use a first conditional and an appropriate Unit 6 vocabulary item or idiom to explain how the next sale could help patients. One sentence only. It must use the facts in the situation.",
+   "evidence": "Mai’s class held a charity bake sale for the children’s ward of a local hospital. Unfortunately, they spent most of their money on expensive decorations, and they forgot to tell the other classes the date, so very few people came.\n\nThe class is now planning another bake sale next term.",
+   "model": "If we raise enough money next term, the hospital will buy new toys to help the children get back on their feet.",
+   "notes": "Needs If + present simple, will/can + verb (real future) and a Unit 6 health word or idiom used correctly (get back on their feet, get better, recover, pull through, treatment, physiotherapy, keep in shape).",
+   "student": "If we raise more money next term, the children in the ward will get back on their feet faster."
+  }
+ }
+]
