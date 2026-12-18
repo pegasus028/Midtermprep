@@ -76,7 +76,7 @@
   function home() {
     V.mock = null;
     var h = '<header class="top"><div class="brand">Midterm Prep</div><div class="sub">Gateway B2 \u00b7 Units 5 &amp; 6 \u00b7 for Mikii</div></header>';
-    h += '<section class="hero"><h1>Get ready for the midterm</h1><p>Two practice tests built like your teacher\u2019s mock test (four sections, the same five question types), plus an Idioms Workout on the money and health idioms of both units. ' +
+    h += '<section class="hero"><h1>Get ready for the midterm</h1><p>Two practice tests built like your teacher\u2019s mock test (four sections, the same five question types), plus an Idioms Workout on the money and health idioms of both units and a Modal Verbs Workout on the Unit 5 grammar (rules, advice and guesses from evidence). ' +
       'Written answers are checked live by AI, with feedback after every answer.</p></section>';
     h += '<div class="cards">';
     MOCKS.forEach(function (m, i) {
